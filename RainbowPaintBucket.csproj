@@ -7,13 +7,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>RainbowPaintBucket</AssemblyName>
     <RootNamespace>RainbowPaintBucket</RootNamespace>
-    <AssemblyVersion>0.1.11.0</AssemblyVersion>
-    <FileVersion>0.1.11.0</FileVersion>
+    <AssemblyVersion>0.1.12.0</AssemblyVersion>
+    <FileVersion>0.1.12.0</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp" HintPath="$(GamePath)\BOXROOM_Data\Managed\Assembly-CSharp.dll" />
-    <Reference Include="0Harmony" HintPath="$(GamePath)\MelonLoader\net6\0Harmony.dll" />
-    <Reference Include="MelonLoader" HintPath="$(GamePath)\MelonLoader\net6\MelonLoader.dll" />
+    <Reference Include="0Harmony" HintPath="$(GamePath)\MelonLoader\net35\0Harmony.dll" />
+    <Reference Include="MelonLoader" HintPath="$(GamePath)\MelonLoader\net35\MelonLoader.dll" />
     <Reference Include="ModsPanel" HintPath="$(GamePath)\Mods\ModsPanel.dll" />
     <Reference Include="UnityEngine" HintPath="$(GamePath)\BOXROOM_Data\Managed\UnityEngine.dll" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(GamePath)\BOXROOM_Data\Managed\UnityEngine.CoreModule.dll" />

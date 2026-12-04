@@ -17,7 +17,7 @@ using SteamShelf.PlayerTools;
 using SteamShelf.UI;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(RainbowPaintBucket.Core), "Rainbow Paint Bucket", "0.1.11", "MidgetBrony")]
+[assembly: MelonInfo(typeof(RainbowPaintBucket.Core), "Rainbow Paint Bucket", "0.1.12", "MidgetBrony")]
 [assembly: MelonGame("NestedLoop", "BOXROOM")]
 [assembly: MelonAdditionalDependencies("ModsPanel")]
 
@@ -61,7 +61,6 @@ public sealed class Core : MelonMod
         Instance = this;
         LoadFavorites();
         CreateBucketData();
-        LoggerInstance.Msg("Rainbow Paint Bucket 0.1.11 initialized. Right-click opens BOXROOM's RGB picker; Shift + right-click manages favorites.");
     }
 
     public override void OnUpdate()
@@ -209,7 +208,6 @@ public sealed class Core : MelonMod
         CloseChooser();
         RefreshPaintBrush();
         ModsUi.ShowToast("Paint color set to " + normalized + ".");
-        LoggerInstance.Msg("Selected paint color " + normalized + ".");
     }
 
     internal void NativeColorChanged(Color color)
@@ -229,7 +227,6 @@ public sealed class Core : MelonMod
     {
         GetMaterial(CurrentHex);
         RefreshPaintBrush();
-        LoggerInstance.Msg("Selected paint color " + CurrentHex + " through BOXROOM's RGB picker.");
     }
 
     private void SetCurrentColor(string normalized)
@@ -425,7 +422,6 @@ public sealed class Core : MelonMod
         if (registeredManager != manager)
         {
             registeredManager = manager;
-            Instance?.LoggerInstance.Msg($"Registered Rainbow Paint Bucket in BOXROOM's material list ({data.Count} total materials).");
         }
     }
 
@@ -603,7 +599,6 @@ public sealed class Core : MelonMod
             nativeIconBackground = FindDominantIconColor(nativeIconPixels);
             nativeIconLoaded = true;
             UpdateIcon(Instance?.CurrentHex ?? DefaultHex);
-            Instance?.LoggerInstance.Msg("Loaded native BOXROOM paint icon from " + sourceData.name + ".");
             RefreshVisibleItemIcons();
         }
         finally
@@ -667,7 +662,6 @@ public sealed class Core : MelonMod
 [HarmonyPatch(typeof(CatalogueData), nameof(CatalogueData.GenerateModsPages))]
 internal static class RegisterBucketWhenCatalogueBuildsPatch
 {
-    private static bool catalogueResultLogged;
 
     private static void Prefix() => Core.RegisterLive();
 
@@ -702,12 +696,6 @@ internal static class RegisterBucketWhenCatalogueBuildsPatch
             }
         }
 
-        if (!catalogueResultLogged)
-        {
-            catalogueResultLogged = true;
-            int itemCount = __result.Sum(page => page?.Items?.Length ?? 0);
-            Core.Instance?.LoggerInstance.Msg($"Mods catalogue generated with Rainbow Paint Bucket present={(!alreadyPresent ? "injected" : "native")}; {__result.Count} pages, {itemCount} items.");
-        }
     }
 }
 
